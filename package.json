@@ -1,0 +1,22 @@
+{
+  "name": "test-for-babel",
+  "version": "1.0.0",
+  "description": "babel related sth to try",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/feiyuan1/test-for-babel.git"
+  },
+  "keywords": [
+    "babel"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/feiyuan1/test-for-babel/issues"
+  },
+  "homepage": "https://github.com/feiyuan1/test-for-babel#readme"
+}
