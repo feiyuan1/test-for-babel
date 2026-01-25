@@ -1,0 +1,6 @@
+{
+  "plugins": [
+    "@babel/plugin-syntax-jsx",
+    "./src/plugins/babel-plugin-react-native-web-adapter.mjs"
+  ]
+}
