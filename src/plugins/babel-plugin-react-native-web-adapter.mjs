@@ -15,6 +15,7 @@ import {
   findFunctionScopePath,
 } from "./utils.mjs";
 import { functionNodeType } from "./constants.mjs";
+import { handleImportSpecifier } from "./utils/imported";
 
 const originalModuleName = "react-native";
 const webModuleName = "react-native-web";
@@ -35,22 +36,10 @@ const RNWebAdapter = ({ types: t }) => {
          */
         node.specifiers.forEach((specifier) => {
           if (specifier.type !== "ImportSpecifier") {
+            handleImportNamespaceSpecifier(specifier);
             return;
           }
-          const { imported, local } = specifier;
-          const originalImportedName = imported.name;
-          if (!mapList.hasOwnProperty(originalImportedName)) {
-            return;
-          }
-          const webImportedName = mapList[originalImportedName];
-          // 2. rename imported component/api name
-          imported.name = mapList[originalImportedName];
-          if (local.name === originalImportedName) {
-            // 3. rename imported component/api local name
-            local.name = webImportedName;
-            // 4. replace all scoped identifier name
-            path.scope.rename(originalImportedName, webImportedName);
-          }
+          handleImportSpecifier(specifier);
         });
       },
       // 处理动态引入
