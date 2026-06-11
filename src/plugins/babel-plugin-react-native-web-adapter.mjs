@@ -15,7 +15,10 @@ import {
   findFunctionScopePath,
 } from "./utils.mjs";
 import { functionNodeType } from "./constants.mjs";
-import { handleImportSpecifier } from "./utils/imported";
+import {
+  handleImportNamespaceSpecifier,
+  handleImportSpecifier,
+} from "./utils/imported";
 
 const originalModuleName = "react-native";
 const webModuleName = "react-native-web";
