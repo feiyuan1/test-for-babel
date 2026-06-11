@@ -1,6 +1,3 @@
 {
-  "plugins": [
-    "@babel/plugin-syntax-jsx",
-    "./src/plugins/babel-plugin-react-native-web-adapter.mjs"
-  ]
+  "presets": [["@babel/preset-env", { "targets": { "node": "current" } }]]
 }

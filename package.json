@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "description": "babel related sth to try",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "watch": "node ./src/watcher/index.js",
+    "watch": "node ./src/watcher/index.cjs",
     "build": "babel ./src/sources/index.js --out-dir dist",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "repository": {
     "type": "git",
@@ -25,6 +26,9 @@
     "@babel/cli": "^7.28.3",
     "@babel/core": "^7.28.5",
     "@babel/plugin-syntax-jsx": "^7.27.1",
-    "@babel/types": "^7.28.6"
+    "@babel/preset-env": "^7.29.7",
+    "@babel/types": "^7.28.6",
+    "babel-jest": "^30.4.1",
+    "jest": "^30.4.2"
   }
 }
