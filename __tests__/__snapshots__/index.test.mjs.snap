@@ -1,5 +1,10 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\identifier\\jsxidentifier.mjs 1`] = `
+"import { div as View } from "react-native-web";
+const CustomView = <View>123</View>;"
+`;
+
 exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\default.mjs 1`] = `
 "import DefaultComponent from "react-native-web";
 console.log("default import", DefaultComponent);"
