@@ -1,0 +1,47 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\default.mjs 1`] = `
+"import DefaultComponent from "react-native-web";
+console.log("default import", DefaultComponent);"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\named.mjs 1`] = `
+"import { p as Text, img as ImportedImage } from "react-native-web";
+console.log("named import", Text, "renamed import", ImportedImage);"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\destruct.mjs 1`] = `
+"import * as ReactNative from "react-native-web";
+const {
+  div: View,
+  p: aliasText
+} = ReactNative;
+console.log("desctruct", View, "desctruct with rename", aliasText);"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\destruct-with-rest\\destruct.mjs 1`] = `
+"import * as ReactNative from "react-native-web";
+const {
+  div: View,
+  ...rest
+} = ReactNative;
+const {
+  p: Text,
+  img: AliasImage
+} = rest;
+console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\destruct-with-rest\\member-expression.mjs 1`] = `
+"import * as ReactNative from "react-native-web";
+const {
+  div: View,
+  ...rest
+} = ReactNative;
+console.log("desctruct", "rest member dot", rest.p, "rest member square brackets", rest["img"]);"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\member-expression.mjs 1`] = `
+"import * as ReactNative from "react-native-web";
+console.log("member expression dot", ReactNative.div, "member expression square brackets", ReactNative["div"]);"
+`;
