@@ -39,7 +39,7 @@ const RNWebAdapter = ({ types: t }) => {
          */
         node.specifiers.forEach((specifier) => {
           if (specifier.type !== "ImportSpecifier") {
-            handleImportNamespaceSpecifier(specifier);
+            replacePathObjectPropertyName(path.parentPath, specifier.local);
             return;
           }
           handleImportSpecifier(specifier);

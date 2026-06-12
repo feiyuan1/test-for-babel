@@ -92,17 +92,6 @@ export const replaceMemberPropertyName = (memberPath, identifier) => {
   replaceNonMemberPropertyName(memberNode.property);
 };
 
-/**
- * test case:
- * const {View} = module
- *
- * usage case:
- * replaceVariableDeclatorLeftName(path, 'test')
- *
- * output:
- * const {test: View} = module
- *
- */
 export const replaceVariableDeclatorLeftName = ({
   rootPath,
   declaratorPath,
@@ -153,6 +142,7 @@ export const replacePathObjectPropertyName = (path, identifier) => {
      * MemberExpression computed & uncomputed way
      */
     MemberExpression(memberPath) {
+      console.log("[member path]");
       replaceMemberPropertyName(memberPath, identifier);
     },
     /**
