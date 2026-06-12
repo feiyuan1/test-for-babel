@@ -46,7 +46,63 @@ const {
 console.log("desctruct", "rest member dot", rest.p, "rest member square brackets", rest["img"]);"
 `;
 
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\destruct-with-rest\\member-expression-reidentify.js 1`] = `
+"import * as ReactNative from "react-native-web";
+const {
+  div: View,
+  ...rest
+} = ReactNative;
+const obj = {
+  view: rest.div
+};
+const obj1 = {
+  view: rest["div"]
+};
+const arr = [rest.div];
+const arr1 = [rest["div"]];
+const AliasView = rest.div;
+const AliasView1 = rest["div"];
+const test = () => {};
+test(rest.div);
+test(rest["div"]);"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\destruct-with-rest\\member-expression-scope.js 1`] = `
+"import * as ReactNative from "react-native-web";
+const {
+  div: View,
+  ...rest
+} = ReactNative;
+function test() {
+  console.log("inner scope should be replaced", "member expression dot", rest.div, "member expression square brackets", rest["div"]);
+}"
+`;
+
 exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\member-expression.mjs 1`] = `
 "import * as ReactNative from "react-native-web";
 console.log("member expression dot", ReactNative.div, "member expression square brackets", ReactNative["div"]);"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\member-expression-reidentify.js 1`] = `
+"import * as ReactNative from "react-native-web";
+const obj = {
+  view: ReactNative.div
+};
+const obj1 = {
+  view: ReactNative["div"]
+};
+const arr = [ReactNative.div];
+const arr1 = [ReactNative["div"]];
+const AliasView = ReactNative.div;
+const AliasView1 = ReactNative["div"];
+const test = () => {};
+test(ReactNative.div);
+test(ReactNative["div"]);"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\member-expression-scope.js 1`] = `
+"import * as ReactNative from "react-native-web";
+function test() {
+  console.log("inner scope should be replaced", "member expression dot", ReactNative.div, "member expression square brackets", ReactNative["div"]);
+}"
 `;

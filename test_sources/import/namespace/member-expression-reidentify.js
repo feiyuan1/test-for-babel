@@ -1,0 +1,10 @@
+import * as ReactNative from "react-native";
+const obj = { view: ReactNative.View };
+const obj1 = { view: ReactNative["View"] };
+const arr = [ReactNative.View];
+const arr1 = [ReactNative["View"]];
+const AliasView = ReactNative.View;
+const AliasView1 = ReactNative["View"];
+const test = () => {};
+test(ReactNative.View);
+test(ReactNative["View"]);
