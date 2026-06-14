@@ -9,7 +9,7 @@ exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\c
 });"
 `;
 
-exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\destruct-with-rest\\destruct.js 1`] = `
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\destruct-with-rest.js 1`] = `
 "import("react-native-web").then(({
   div: View,
   ...rest
@@ -22,47 +22,6 @@ exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\c
 });"
 `;
 
-exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\destruct-with-rest\\member-expression.js 1`] = `
-"import("react-native-web").then(({
-  div: View,
-  ...rest
-}) => {
-  console.log("desctruct", "rest member dot", rest.p, "rest member square brackets", rest["img"]);
-});"
-`;
-
-exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\destruct-with-rest\\member-expression-reidentify.js 1`] = `
-"import("react-native-web").then(({
-  p: Text,
-  ...rest
-}) => {
-  const obj = {
-    view: rest.div
-  };
-  const obj1 = {
-    view: rest["div"]
-  };
-  const arr = [rest.div];
-  const arr1 = [rest["div"]];
-  const AliasView = rest.div;
-  const AliasView1 = rest["div"];
-  const test = () => {};
-  test(rest.div);
-  test(rest["div"]);
-});"
-`;
-
-exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\destruct-with-rest\\member-expression-scope.js 1`] = `
-"import("react-native-web").then(({
-  p: Text,
-  ...rest
-}) => {
-  function test() {
-    console.log("inner scope should be replaced", "member expression dot", rest.div, "member expression square brackets", rest["div"]);
-  }
-});"
-`;
-
 exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\namespace\\destruct.js 1`] = `
 "import("react-native-web").then(ReactNative => {
   const {
@@ -70,6 +29,20 @@ exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\c
     p: aliasText
   } = ReactNative;
   console.log("desctruct", View, "desctruct with rename", aliasText);
+});"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\namespace\\destruct-with-rest.js 1`] = `
+"import("react-native-web").then(ReactNative => {
+  const {
+    div: View,
+    ...rest
+  } = ReactNative;
+  const {
+    p: Text,
+    img: AliasImage
+  } = rest;
+  console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
 });"
 `;
 
@@ -131,7 +104,7 @@ const {
 console.log("desctruct", View, "desctruct with rename", aliasText);"
 `;
 
-exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\destruct-with-rest\\destruct.mjs 1`] = `
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\destruct-with-rest.js 1`] = `
 "import * as ReactNative from "react-native-web";
 const {
   div: View,
@@ -142,47 +115,6 @@ const {
   img: AliasImage
 } = rest;
 console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);"
-`;
-
-exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\destruct-with-rest\\member-expression.mjs 1`] = `
-"import * as ReactNative from "react-native-web";
-const {
-  div: View,
-  ...rest
-} = ReactNative;
-console.log("desctruct", "rest member dot", rest.p, "rest member square brackets", rest["img"]);"
-`;
-
-exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\destruct-with-rest\\member-expression-reidentify.js 1`] = `
-"import * as ReactNative from "react-native-web";
-const {
-  div: View,
-  ...rest
-} = ReactNative;
-const obj = {
-  view: rest.div
-};
-const obj1 = {
-  view: rest["div"]
-};
-const arr = [rest.div];
-const arr1 = [rest["div"]];
-const AliasView = rest.div;
-const AliasView1 = rest["div"];
-const test = () => {};
-test(rest.div);
-test(rest["div"]);"
-`;
-
-exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\destruct-with-rest\\member-expression-scope.js 1`] = `
-"import * as ReactNative from "react-native-web";
-const {
-  div: View,
-  ...rest
-} = ReactNative;
-function test() {
-  console.log("inner scope should be replaced", "member expression dot", rest.div, "member expression square brackets", rest["div"]);
-}"
 `;
 
 exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\import\\namespace\\member-expression.mjs 1`] = `
