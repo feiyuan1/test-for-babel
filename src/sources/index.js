@@ -23,14 +23,6 @@
 //     console.log("View-inner", View);
 //   }
 // });
-// function arg ObjectPattern
-// import("react-native").then(({ View: AliasView, Text, ...rest }) => {
-//   const { Image } = rest;
-//   const aliasRest = rest;
-//   const { Image: AliasImage } = aliasRest;
-//   console.log("aliasRest", aliasRest.Image, AliasImage);
-//   console.log("reactnative", AliasView, Text, rest.Image, Image);
-// });
 /**
  * 下面这几种情况处理不了
  * TODO 是否还有其他的情况？
