@@ -39,37 +39,3 @@
 // const loadRN3 = () => import("react-" + "native" + "");
 // const path = "react-native";
 // const loadRN1 = () => import(path);
-
-/**
- * 间接引用
- */
-// const obj = { view: View };
-// const arr = [View];
-// inner 要修改
-// const MyComponent = () => (
-//   <View>
-//     <Text>Hello</Text>
-//   </View>
-// );
-// 自定义同名变量 不要修改
-// function test() {
-//   const View = "balabel";
-//   console.log("View", View);
-//   function testInner() {
-//     console.log("view expect not replaced", View);
-//   }
-//   testInner();
-// }
-// assign variable
-// const A = () => {
-//   const AliasView = View;
-//   return (
-//     <View>
-//       <Text>123</Text>
-//     </View>
-//   );
-// };
-
-// export const Image = () => {
-//   return <img src="" />;
-// };
