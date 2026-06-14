@@ -9,6 +9,60 @@ exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\c
 });"
 `;
 
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\destruct-with-rest\\destruct.js 1`] = `
+"import("react-native-web").then(({
+  div: View,
+  ...rest
+}) => {
+  const {
+    p: Text,
+    img: AliasImage
+  } = rest;
+  console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
+});"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\destruct-with-rest\\member-expression.js 1`] = `
+"import("react-native-web").then(({
+  div: View,
+  ...rest
+}) => {
+  console.log("desctruct", "rest member dot", rest.p, "rest member square brackets", rest["img"]);
+});"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\destruct-with-rest\\member-expression-reidentify.js 1`] = `
+"import("react-native-web").then(({
+  p: Text,
+  ...rest
+}) => {
+  const obj = {
+    view: rest.div
+  };
+  const obj1 = {
+    view: rest["div"]
+  };
+  const arr = [rest.div];
+  const arr1 = [rest["div"]];
+  const AliasView = rest.div;
+  const AliasView1 = rest["div"];
+  const test = () => {};
+  test(rest.div);
+  test(rest["div"]);
+});"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\destruct-with-rest\\member-expression-scope.js 1`] = `
+"import("react-native-web").then(({
+  p: Text,
+  ...rest
+}) => {
+  function test() {
+    console.log("inner scope should be replaced", "member expression dot", rest.div, "member expression square brackets", rest["div"]);
+  }
+});"
+`;
+
 exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\url-with-conditional.mjs 1`] = `"const loadRN2 = () => import(loadRN ? "react-native-web" : "");"`;
 
 exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\identifier\\jsxidentifier.mjs 1`] = `

@@ -142,7 +142,6 @@ export const replacePathObjectPropertyName = (path, identifier) => {
      * MemberExpression computed & uncomputed way
      */
     MemberExpression(memberPath) {
-      console.log("[member path]");
       replaceMemberPropertyName(memberPath, identifier);
     },
     /**
