@@ -179,6 +179,16 @@ const transformThenHandler = (node, path) => {
   replacePathObjectPropertyName(path, param);
 };
 
+const getFunctionNodeFromDeclaration = (declarationNode) => {
+  if (declarationNode.type === "VariableDeclarator") {
+    return declarationNode.init;
+  }
+  if (declarationNode.type === "FunctionDeclaration") {
+    return declarationNode;
+  }
+  return null;
+};
+
 const transformRecursivelyThenHandler = (node, path) => {
   if (functionNodeType.includes(node.type)) {
     transformThenHandler(node, path);
@@ -186,12 +196,17 @@ const transformRecursivelyThenHandler = (node, path) => {
   }
   if (node.type === "Identifier") {
     const declaratorPath = findIdentifierDelarationPath(path, node);
-    const declarationNode = declaratorPath.node.init;
-    if (functionNodeType.includes(declarationNode.type)) {
-      transformThenHandler(declarationNode, declaratorPath);
+    const declarationNode = declaratorPath.node;
+    const functionNode = getFunctionNodeFromDeclaration(declarationNode);
+    if (!functionNode) {
       return;
     }
-    transformRecursivelyThenHandler(declarationNode, declaratorPath);
+    if (functionNodeType.includes(functionNode.type)) {
+      transformThenHandler(functionNode, declaratorPath);
+      return;
+    }
+    transformRecursivelyThenHandler(functionNode, declaratorPath);
+    return;
   }
 };
 
