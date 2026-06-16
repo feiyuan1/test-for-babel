@@ -1,5 +1,19 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\function-declaration-handler.js 1`] = `
+"function handler({
+  div: View,
+  ...rest
+}) {
+  const {
+    p: Text,
+    img: AliasImage
+  } = rest;
+  console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
+}
+import("react-native-web").then(handler);"
+`;
+
 exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-arrow-handler\\destruct-with-rest.js 1`] = `
 "import("react-native-web").then(({
   div: View,
@@ -27,7 +41,7 @@ exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\c
 });"
 `;
 
-exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-function-handler\\destruct-with-rest.js 1`] = `
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\inline-function-handler.js 1`] = `
 "import("react-native-web").then(function ({
   div: View,
   ...rest
@@ -40,12 +54,26 @@ exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\c
 });"
 `;
 
-exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\named-arrow-handler\\destruct.js 1`] = `
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\named-arrow-handler.js 1`] = `
 "const handler = ({
   div: AliasView,
   p: Text
 }) => {
   console.log("reactnative", AliasView, Text);
+};
+import("react-native-web").then(handler);"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\named-function-handler.js 1`] = `
+"const handler = function ({
+  div: View,
+  ...rest
+}) {
+  const {
+    p: Text,
+    img: AliasImage
+  } = rest;
+  console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
 };
 import("react-native-web").then(handler);"
 `;
