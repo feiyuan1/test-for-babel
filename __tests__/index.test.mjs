@@ -20,11 +20,11 @@ sources.forEach((item) => {
   }
   const inputPath = path.resolve("./test_sources/", item);
   const input = parseTemplate(fs.readFileSync(inputPath, "utf-8"));
-  console.log("【test source content】", input);
+  // console.log("【test source content】", input);
   const { code: output } = transformSync(input, {
     plugins: ["@babel/plugin-syntax-jsx", plugin],
   });
-  console.log("【test ouput】", output);
+  // console.log("【test ouput】", output);
   it("test transform", () => {
     expect(output).toMatchSnapshot(inputPath);
   });
