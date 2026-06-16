@@ -159,6 +159,42 @@ export const replacePathObjectPropertyName = (path, identifier) => {
   });
 };
 
+const transformThenHandler = (node, path) => {
+  const param = node.params[0];
+  /**
+   * function arg 解构
+   */
+  if (babelTypes.isObjectPattern(param)) {
+    replaceObjectPatternName({
+      rootPath: path,
+      properties: param.properties,
+    });
+    return;
+  }
+
+  //【fail】找到 node 所在 scope, 尝试调用 scope.rename
+  /**
+   * function body
+   */
+  replacePathObjectPropertyName(path, param);
+};
+
+const transformRecursivelyThenHandler = (node, path) => {
+  if (functionNodeType.includes(node.type)) {
+    transformThenHandler(node, path);
+    return;
+  }
+  if (node.type === "Identifier") {
+    const declaratorPath = findIdentifierDelarationPath(path, node);
+    const declarationNode = declaratorPath.node.init;
+    if (functionNodeType.includes(declarationNode.type)) {
+      transformThenHandler(declarationNode, declaratorPath);
+      return;
+    }
+    transformRecursivelyThenHandler(declarationNode, declaratorPath);
+  }
+};
+
 export const replaceThenCallbackInner = (thenCallingPath) => {
   if (!thenCallingPath.isCallExpression()) {
     // TODO then 属性别名分析
@@ -167,27 +203,13 @@ export const replaceThenCallbackInner = (thenCallingPath) => {
   const [thenCallbackNode] = thenCallingPath.node.arguments;
   // 找到 then 方法中的回调函数
   if (thenCallbackNode) {
-    if (functionNodeType.includes(thenCallbackNode.type)) {
-      const param = thenCallbackNode.params[0];
-      /**
-       * function arg 解构
-       */
-      if (babelTypes.isObjectPattern(param)) {
-        replaceObjectPatternName({
-          rootPath: thenCallingPath,
-          properties: param.properties,
-        });
-        return;
-      }
-
-      //【fail】找到 thenCallbackNode 所在 scope, 尝试调用 scope.rename
-      /**
-       * function body
-       */
-      replacePathObjectPropertyName(thenCallingPath, param);
-    }
-    // TODO then 方法的入参是一个已声明的变量
+    transformRecursivelyThenHandler(thenCallbackNode, thenCallingPath);
   }
+};
+
+const findIdentifierDelarationPath = (identifierPath, identifier) => {
+  const binding = identifierPath.scope.getBinding(identifier.name);
+  return binding.path;
 };
 
 export const findFunctionPath = (path) => {
