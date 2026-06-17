@@ -1,5 +1,87 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\arrow-function-return\\multi-assign-variable.js 1`] = `
+"const loadRN = () => {
+  return import("react-native-web");
+};
+const loadResult = loadRN();
+loadResult.then(({
+  div: View,
+  ...rest
+}) => {
+  const {
+    p: Text,
+    img: AliasImage
+  } = rest;
+  console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
+});
+loadResult.then(function (module) {
+  const {
+    div: View,
+    ...rest
+  } = module;
+  console.log("function callback", module.div, View, rest.p);
+});"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\arrow-function-return\\multi-call-immediately.js 1`] = `
+"const loadRN = () => {
+  return import("react-native-web");
+};
+loadRN().then(function (module) {
+  const {
+    div: View,
+    ...rest
+  } = module;
+  console.log("function callback", module.div, View, rest.p);
+});
+loadRN().then(function ({
+  div: View,
+  ...rest
+}) {
+  console.log("function callback", View, rest.p);
+});"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\arrow-function-single-body\\multi-assign-variable.js 1`] = `
+"const loadRN = () => import("react-native-web");
+const loadResult = loadRN();
+loadResult.then(({
+  div: View,
+  ...rest
+}) => {
+  const {
+    p: Text,
+    img: AliasImage
+  } = rest;
+  console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
+});
+loadResult.then(function (module) {
+  const {
+    div: View,
+    ...rest
+  } = module;
+  console.log("function callback", module.div, View, rest.p);
+});"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\arrow-function-single-body\\multi-call-immediately.js 1`] = `
+"const loadRN = () => import("react-native-web");
+loadRN().then(function (module) {
+  const {
+    div: View,
+    ...rest
+  } = module;
+  console.log("function callback", module.div, View, rest.p);
+});
+loadRN().then(function ({
+  div: View,
+  ...rest
+}) {
+  console.log("function callback", View, rest.p);
+});"
+`;
+
 exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\function-declaration-handler.js 1`] = `
 "function handler({
   div: View,
@@ -129,6 +211,53 @@ exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\f
 "function loadRN() {
   return import("react-native-web");
 }
+loadRN().then(function (module) {
+  const {
+    div: View,
+    ...rest
+  } = module;
+  console.log("function callback", module.div, View, rest.p);
+});
+loadRN().then(({
+  div: View,
+  ...rest
+}) => {
+  const {
+    p: Text,
+    img: AliasImage
+  } = rest;
+  console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
+});"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\function-expression-return\\multi-assign-variable.js 1`] = `
+"const loadRN = function () {
+  return import("react-native-web");
+};
+const loadResult = loadRN();
+loadResult.then(({
+  div: View,
+  ...rest
+}) => {
+  const {
+    p: Text,
+    img: AliasImage
+  } = rest;
+  console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
+});
+loadResult.then(function (module) {
+  const {
+    div: View,
+    ...rest
+  } = module;
+  console.log("function callback", module.div, View, rest.p);
+});"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\function-expression-return\\multi-call-immediately.js 1`] = `
+"const loadRN = function () {
+  return import("react-native-web");
+};
 loadRN().then(function (module) {
   const {
     div: View,
