@@ -18,7 +18,6 @@ const isBindingIdentifier = (targetName, path, identifier) => {
   }
 };
 
-// TODO 目前方案是修改入参
 /**
  * @param {Property[]} properties
  * @param {Map<'originalKey', 'replacedKey'>} map
@@ -28,7 +27,7 @@ const replaceObjectPatternPropertyName = (property, map = mapList) => {
   if (!mappedName) {
     return;
   }
-  property.key.name = mappedName;
+  property.key = babelTypes.identifier(mappedName);
 };
 
 const replaceObjectPatternRestName = ({ rootPath, restElement }) => {
@@ -51,18 +50,17 @@ const replaceObjectPatternName = ({ rootPath, properties, map = mapList }) => {
   });
 };
 
-// TODO 目前方案是修改入参
 /**
  * @param {Map<'originalKey', 'replacedKey'>} map
  */
 const replaceNonMemberPropertyName = (property, map = mapList) => {
   const mappedName = map[property.name];
   if (mappedName) {
-    property.name = mappedName;
+    return babelTypes.identifier(mappedName);
   }
+  return property;
 };
 
-// TODO 目前方案是修改入参
 /**
  * @param {Map<'originalKey', 'replacedKey'>} map
  */
@@ -84,7 +82,7 @@ const replaceMemberPropertyName = (memberPath, identifier) => {
     replaceComputedMemberPropertyName(memberNode);
     return;
   }
-  replaceNonMemberPropertyName(memberNode.property);
+  memberNode.property = replaceNonMemberPropertyName(memberNode.property);
 };
 
 const replaceVariableDeclatorLeftName = ({
@@ -114,24 +112,7 @@ const replaceVariableDeclatorLeftName = ({
   }
 };
 
-// TODO 从处理 reidentify 开始，这里的命名已经不对了
 export const replacePathObjectPropertyName = (path, identifier) => {
-  /**
-   * TODO 作为 callback-arg【CallExpression】 / 对象 【ObjectExpression、AssignmentExpression】/ array 【ArrayExpression、AssignmentExpression】/ async await
-   * - 【不考虑】export 实现难度高
-   * - 【已实现】重新声明变量【VariableDeclator】
-   * - 【优先级最高】return【ReturnStatement】
-   *  - 除了 import('') 这种 case 外还有其他的常见 case 吗？
-   *  - const aliasThen = promise.then
-   *  - 这有啥场景吗？aliasThen(cb) cb应该也会在 promise resolve 的时候调用的
-   *  - 。。。
-   * - callback-arg【CallExpression】
-   *  - 本身从 thenCallbackNode 中取出 param 处理就是属于这种情况
-   *
-   * More
-   * 这里考虑的只是 identifier，还有很多其他表达式 MemberExpression（obj.then）/ CallExpression(import(""))
-   * 如果要抽象的话，这些情况肯定都需要适用
-   */
   path.traverse({
     /**
      * MemberExpression computed & uncomputed way
@@ -142,7 +123,6 @@ export const replacePathObjectPropertyName = (path, identifier) => {
     /**
      * ObjectPattern
      * reidentify
-    // TODO reidentify 只考虑了初始化变量的情况，没有考虑仅赋值的情况：let a; a = identifier【AssignmentExpression】
      */
     VariableDeclarator(declaratorPath) {
       replaceVariableDeclatorLeftName({
@@ -167,7 +147,6 @@ const transformThenHandler = (node, path) => {
     return;
   }
 
-  //【fail】找到 node 所在 scope, 尝试调用 scope.rename
   /**
    * function body
    */
@@ -207,7 +186,6 @@ const transformRecursivelyThenHandler = (node, path) => {
 
 export const replaceThenCallbackInner = (thenCallingPath) => {
   if (!thenCallingPath.isCallExpression()) {
-    // TODO then 属性别名分析
     return;
   }
   const [thenCallbackNode] = thenCallingPath.node.arguments;
