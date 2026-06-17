@@ -1,17 +1,16 @@
-import { identifier } from "@babel/types";
+import { originalModuleName, webModuleName } from "./constants.mjs";
 import mapList from "./maplist.mjs";
 import {
   replacePathObjectPropertyName,
   replaceThenCallbackInner,
 } from "./utils.mjs";
-import { originalModuleName, webModuleName } from "./constants.mjs";
-import { handleImportSpecifier } from "./utils/imported";
 import {
   handleImportFunctionArg,
-  transformReturnedImportPromise,
   isImportCalled,
   isImportCalledWithThen,
+  transformReturnedImportPromise,
 } from "./utils/dynamic-import";
+import { handleImportSpecifier } from "./utils/imported";
 
 const RNWebAdapter = ({ types: t }) => {
   return {

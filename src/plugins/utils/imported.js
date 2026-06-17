@@ -1,5 +1,4 @@
 import mapList from "../maplist.mjs";
-import { replaceVariableDeclatorLeftName } from "../utils.mjs";
 
 export const handleImportSpecifier = (specifier) => {
   const { imported, local } = specifier;
