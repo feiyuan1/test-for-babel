@@ -14,11 +14,13 @@ import {
   replaceThenCallbackInner,
   findFunctionScopePath,
 } from "./utils.mjs";
-import { functionNodeType } from "./constants.mjs";
+import {
+  functionNodeType,
+  originalModuleName,
+  webModuleName,
+} from "./constants.mjs";
 import { handleImportSpecifier } from "./utils/imported";
-
-const originalModuleName = "react-native";
-const webModuleName = "react-native-web";
+import { handleImportFunctionArg } from "./utils/dynamic-import";
 
 const RNWebAdapter = ({ types: t }) => {
   return {
@@ -48,46 +50,28 @@ const RNWebAdapter = ({ types: t }) => {
         if (node.callee.type !== "Import") {
           return;
         }
-        // 处理 import 方法中的第一位入参
-        const [urlNode] = path.node.arguments;
-        if (urlNode.type === "StringLiteral") {
-          if (urlNode.value === originalModuleName) {
-            const newUrlNode = t.StringLiteral(webModuleName);
-            path.node.arguments.shift();
-            path.node.arguments.unshift(newUrlNode);
-          }
-          // return;
-        }
-        if (urlNode.type === "ConditionalExpression") {
-          const { consequent, alternate } = urlNode;
-          if (consequent.type === "StringLiteral") {
-            if (consequent.value === originalModuleName) {
-              urlNode.consequent = t.StringLiteral(webModuleName);
-            }
-          }
-          if (alternate.type === "StringLiteral") {
-            if (alternate.value === originalModuleName) {
-              urlNode.alternate = t.StringLiteral(webModuleName);
-            }
-          }
-        }
+        const newModuleNameNode = t.StringLiteral(webModuleName);
+        handleImportFunctionArg(path, newModuleNameNode);
 
         /**
          * 【path】import("")
          * 【path.parent/parent】import("").then
          * 【grandPath】import("").then()
          */
-        const parent = path.parent;
+        const parentPath = path.parentPath;
         // TODO 这里是不是挪到 MemberExpression 好点
-        // 处理 then 回调
-        if (babelTypes.isMemberExpression(parent)) {
-          if (parent.property.name === "then") {
+        /**
+         * 处理 then 回调
+         */
+        // import("") call immediately
+        if (parentPath.isMemberExpression()) {
+          if (parentPath.node.property.name === "then") {
             replaceThenCallbackInner(path.parentPath.parentPath);
           }
           return;
         }
         // import("") 被作为 function return
-        if (babelTypes.isReturnStatement(parent)) {
+        if (parentPath.isReturnStatement()) {
           // 向上找到第一个带声明 Function node
           const functionPath = findFunctionPath(path.parentPath);
           if (!functionPath) {

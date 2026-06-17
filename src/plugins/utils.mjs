@@ -195,7 +195,7 @@ const transformRecursivelyThenHandler = (node, path) => {
     return;
   }
   if (node.type === "Identifier") {
-    const declaratorPath = findIdentifierDelarationPath(path, node);
+    const declaratorPath = findIdentifierDelaratorPath(path, node);
     const declarationNode = declaratorPath.node;
     const functionNode = getFunctionNodeFromDeclaration(declarationNode);
     if (!functionNode) {
@@ -222,7 +222,7 @@ export const replaceThenCallbackInner = (thenCallingPath) => {
   }
 };
 
-const findIdentifierDelarationPath = (identifierPath, identifier) => {
+const findIdentifierDelaratorPath = (identifierPath, identifier) => {
   const binding = identifierPath.scope.getBinding(identifier.name);
   return binding.path;
 };

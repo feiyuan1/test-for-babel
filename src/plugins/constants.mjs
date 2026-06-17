@@ -3,3 +3,6 @@ export const functionNodeType = [
   "ArrowFunctionExpression",
   "FunctionDeclaration",
 ];
+
+export const originalModuleName = "react-native";
+export const webModuleName = "react-native-web";
