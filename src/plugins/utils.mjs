@@ -247,7 +247,7 @@ export const findFunctionScopePath = (path) => {
   if (path.isFunctionExpression() || path.isArrowFunctionExpression()) {
     return path.parentPath;
   }
-  throw new Error("存在遗漏的 functionNodeType", path.type);
+  throw new Error(`存在遗漏的 functionNodeType${path.type}`);
 };
 
 export const findFunctionIdentifier = (path) => {
@@ -260,5 +260,5 @@ export const findFunctionIdentifier = (path) => {
   if (path.isAssignmentExpression()) {
     return path.node.left;
   }
-  throw new Error("未知的函数声明类型", path.type);
+  throw new Error(`未知的函数声明类型${path.type}`);
 };

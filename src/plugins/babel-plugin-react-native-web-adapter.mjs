@@ -1,26 +1,17 @@
 import { identifier } from "@babel/types";
 import mapList from "./maplist.mjs";
 import {
-  replaceObjectPatternName,
-  isBindingIdentifier,
-  replaceNonMemberPropertyName,
-  replaceComputedMemberPropertyName,
-  replaceMemberPropertyName,
-  replaceVariableDeclatorLeftName,
   replacePathObjectPropertyName,
-  babelTypes,
-  findFunctionPath,
-  findFunctionIdentifier,
   replaceThenCallbackInner,
-  findFunctionScopePath,
 } from "./utils.mjs";
-import {
-  functionNodeType,
-  originalModuleName,
-  webModuleName,
-} from "./constants.mjs";
+import { originalModuleName, webModuleName } from "./constants.mjs";
 import { handleImportSpecifier } from "./utils/imported";
-import { handleImportFunctionArg } from "./utils/dynamic-import";
+import {
+  handleImportFunctionArg,
+  transformReturnedImportPromise,
+  isImportCalled,
+  isImportCalledWithThen,
+} from "./utils/dynamic-import";
 
 const RNWebAdapter = ({ types: t }) => {
   return {
@@ -46,75 +37,11 @@ const RNWebAdapter = ({ types: t }) => {
       },
       // 处理动态引入
       CallExpression(path) {
-        const node = path.node;
-        if (node.callee.type !== "Import") {
+        if (!isImportCalled(path.node)) {
           return;
         }
         const newModuleNameNode = t.StringLiteral(webModuleName);
         handleImportFunctionArg(path, newModuleNameNode);
-
-        /**
-         * 【path】import("")
-         * 【path.parent/parent】import("").then
-         * 【grandPath】import("").then()
-         */
-        const parentPath = path.parentPath;
-        // TODO 这里是不是挪到 MemberExpression 好点
-        /**
-         * 处理 then 回调
-         */
-        // import("") call immediately
-        if (parentPath.isMemberExpression()) {
-          if (parentPath.node.property.name === "then") {
-            replaceThenCallbackInner(path.parentPath.parentPath);
-          }
-          return;
-        }
-        // import("") 被作为 function return
-        if (parentPath.isReturnStatement()) {
-          // 向上找到第一个带声明 Function node
-          const functionPath = findFunctionPath(path.parentPath);
-          if (!functionPath) {
-            throw new Error(
-              "怎么回事，returnstatement 找不到所在的 FunctionPath",
-            );
-          }
-          const functionScopePath = findFunctionScopePath(functionPath);
-          // 找到它的赋值语句
-          const fcIdentifier = findFunctionIdentifier(functionScopePath);
-          const fcBinding = functionPath.scope.getBinding(fcIdentifier.name);
-          fcBinding.referencePaths.forEach((referencePath) => {
-            const fcCalledPath = referencePath.parentPath;
-            const fcCalledScopePath = fcCalledPath.parentPath;
-            if (!fcCalledPath.isCallExpression()) {
-              return;
-            }
-            // call immediately
-            if (fcCalledScopePath.isMemberExpression()) {
-              if (fcCalledScopePath.node.property.name === "then") {
-                replaceThenCallbackInner(fcCalledScopePath.parentPath);
-              }
-              return;
-            }
-            // assign-variable
-            if (fcCalledScopePath.isVariableDeclarator) {
-              const vairableBinding = fcCalledScopePath.scope.getBinding(
-                fcCalledScopePath.node.id.name,
-              );
-              vairableBinding.referencePaths.forEach((refPath) => {
-                if (!refPath.parentPath.isMemberExpression()) {
-                  return;
-                }
-                if (refPath.parentPath.node.property.name === "then") {
-                  replaceThenCallbackInner(refPath.parentPath.parentPath);
-                }
-                return;
-              });
-              return;
-            }
-          });
-        }
-        // TODO 如果是作为 Function.body 且 body 不是数组，那么也是 return
       },
       ExportNamedDeclaration(path) {
         const node = path.node;
@@ -137,25 +64,21 @@ const RNWebAdapter = ({ types: t }) => {
           }
         });
       },
-      FunctionExpression(path) {
-        /**
-         * TODO
-         * - 找到某个 function （FunctionExpression、ArrowFunction）是否作为 import then 回调的入参
-         *    - where is referenced
-         *    - binding.referencePaths
-         * - 替换 scope 中，module 对象中所有 mapList 定义的 key
-         * ------
-         * 1. 没有显示声明的函数是不会创建 binding 的
-         */
-      },
-      ArrowFunctionExpression(path) {
-        // console.log("bindings: ", path.parentPath.scope);
-      },
+      FunctionExpression: transformReturnedImportPromise,
+      ArrowFunctionExpression: transformReturnedImportPromise,
+      FunctionDeclaration: transformReturnedImportPromise,
       MemberExpression(path) {
-        // console.log(path, path.node.property);
-        // if (path.node.property.name === "View") {
-        //   path.scope.rename("View", "TTESTVIEW");
-        // }
+        /**
+         * 处理 then 回调
+         * import("") call immediately
+         */
+        const { object } = path.node;
+        if (!isImportCalledWithThen(path.node)) {
+          return;
+        }
+        const thenCallingPath = path.parentPath;
+        // import().then()
+        replaceThenCallbackInner(thenCallingPath);
       },
     },
   };
