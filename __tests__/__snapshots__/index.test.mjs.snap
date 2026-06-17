@@ -54,6 +54,29 @@ exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\c
 });"
 `;
 
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\multi-call-immediately.js 1`] = `
+"const handlerExpression = function (ReactNative) {
+  const {
+    div: View,
+    ...rest
+  } = ReactNative;
+  const {
+    p: Text,
+    img: AliasImage
+  } = rest;
+  console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
+};
+import("react-native-web").then(handlerExpression);
+function handler(ReactNative) {
+  const {
+    div: View,
+    ...rest
+  } = ReactNative;
+  \`\${destructWithRest_destruct_template}\`;
+}
+import("react-native-web").then(handler);"
+`;
+
 exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\call-immediately\\named-arrow-handler.js 1`] = `
 "const handler = ({
   div: AliasView,
@@ -76,6 +99,53 @@ exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\c
   console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
 };
 import("react-native-web").then(handler);"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\function-declaration-return\\multi-assign-variable.js 1`] = `
+"function loadRN() {
+  return import("react-native-web");
+}
+const loadResult = loadRN();
+loadResult.then(({
+  div: View,
+  ...rest
+}) => {
+  const {
+    p: Text,
+    img: AliasImage
+  } = rest;
+  console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
+});
+loadResult.then(function (module) {
+  const {
+    div: View,
+    ...rest
+  } = module;
+  console.log("function callback", module.div, View, rest.p);
+});"
+`;
+
+exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\function-declaration-return\\multi-call-immediately.js 1`] = `
+"function loadRN() {
+  return import("react-native-web");
+}
+loadRN().then(function (module) {
+  const {
+    div: View,
+    ...rest
+  } = module;
+  console.log("function callback", module.div, View, rest.p);
+});
+loadRN().then(({
+  div: View,
+  ...rest
+}) => {
+  const {
+    p: Text,
+    img: AliasImage
+  } = rest;
+  console.log("desctruct", "rest destruct", Text, "rest destruct rename", AliasImage);
+});"
 `;
 
 exports[`test transform: D:\\FE\\test-for-babel\\test_sources\\dynamic-import\\url-with-conditional.mjs 1`] = `"const loadRN2 = () => import(loadRN ? "react-native-web" : "");"`;
