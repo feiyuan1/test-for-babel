@@ -1,4 +1,4 @@
-import mapList from "../maplist.mjs";
+import mapList from "../maplist.js";
 
 export const handleImportSpecifier = (specifier) => {
   const { imported, local } = specifier;

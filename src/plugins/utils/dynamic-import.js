@@ -1,10 +1,10 @@
-import { originalModuleName } from "../constants.mjs";
+import { originalModuleName } from "../constants.js";
 import {
   babelTypes,
   findFunctionIdentifier,
   findFunctionScopePath,
   replaceThenCallbackInner,
-} from "../utils.mjs";
+} from "../utils.js";
 
 export const handleImportFunctionArg = (importPath, newModuleNameNode) => {
   const [urlNode] = importPath.node.arguments;

@@ -1,7 +1,7 @@
 import { transformSync } from "@babel/core";
 import fs from "fs";
 import path from "path";
-import plugin from "../src/plugins/babel-plugin-react-native-web-adapter.mjs";
+import plugin from "../src/plugins/babel-plugin-react-native-web-adapter.js";
 import templatemMap from "../test-config/template-map";
 
 const sources = fs.readdirSync(path.resolve("./test_sources"), {

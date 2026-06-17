@@ -1,6 +1,6 @@
 import babelTypes from "@babel/types";
-import { functionNodeType } from "./constants.mjs";
-import mapList from "./maplist.mjs";
+import { functionNodeType } from "./constants.js";
+import mapList from "./maplist.js";
 
 export { babelTypes };
 const isBindingIdentifier = (targetName, path, identifier) => {

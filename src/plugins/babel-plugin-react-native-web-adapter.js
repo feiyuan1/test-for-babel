@@ -1,9 +1,9 @@
-import { originalModuleName, webModuleName } from "./constants.mjs";
-import mapList from "./maplist.mjs";
+import { originalModuleName, webModuleName } from "./constants.js";
+import mapList from "./maplist.js";
 import {
   replacePathObjectPropertyName,
   replaceThenCallbackInner,
-} from "./utils.mjs";
+} from "./utils.js";
 import {
   handleImportFunctionArg,
   isImportCalled,
