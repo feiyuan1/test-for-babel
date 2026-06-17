@@ -3,7 +3,7 @@ import { functionNodeType } from "./constants.mjs";
 import mapList from "./maplist.mjs";
 
 export { babelTypes };
-export const isBindingIdentifier = (targetName, path, identifier) => {
+const isBindingIdentifier = (targetName, path, identifier) => {
   try {
     if (targetName !== identifier.name) {
       return false;
@@ -36,11 +36,7 @@ const replaceObjectPatternRestName = ({ rootPath, restElement }) => {
   replacePathObjectPropertyName(rootPath, restParam);
 };
 
-export const replaceObjectPatternName = ({
-  rootPath,
-  properties,
-  map = mapList,
-}) => {
+const replaceObjectPatternName = ({ rootPath, properties, map = mapList }) => {
   properties.forEach((property) => {
     if (babelTypes.isObjectProperty(property)) {
       replaceObjectPatternPropertyName(property, map);
@@ -59,7 +55,7 @@ export const replaceObjectPatternName = ({
 /**
  * @param {Map<'originalKey', 'replacedKey'>} map
  */
-export const replaceNonMemberPropertyName = (property, map = mapList) => {
+const replaceNonMemberPropertyName = (property, map = mapList) => {
   const mappedName = map[property.name];
   if (mappedName) {
     property.name = mappedName;
@@ -70,14 +66,14 @@ export const replaceNonMemberPropertyName = (property, map = mapList) => {
 /**
  * @param {Map<'originalKey', 'replacedKey'>} map
  */
-export const replaceComputedMemberPropertyName = (node, map = mapList) => {
+const replaceComputedMemberPropertyName = (node, map = mapList) => {
   const mappedName = map[node.property.value];
   if (mappedName) {
     node.property = babelTypes.StringLiteral(mappedName);
   }
 };
 
-export const replaceMemberPropertyName = (memberPath, identifier) => {
+const replaceMemberPropertyName = (memberPath, identifier) => {
   const memberNode = memberPath.node;
 
   if (!isBindingIdentifier(memberNode.object.name, memberPath, identifier)) {
@@ -91,7 +87,7 @@ export const replaceMemberPropertyName = (memberPath, identifier) => {
   replaceNonMemberPropertyName(memberNode.property);
 };
 
-export const replaceVariableDeclatorLeftName = ({
+const replaceVariableDeclatorLeftName = ({
   rootPath,
   declaratorPath,
   identifier,
@@ -226,7 +222,7 @@ const findIdentifierDelaratorPath = (identifierPath, identifier) => {
   return binding.path;
 };
 
-export const findFunctionPath = (path) => {
+const findFunctionPath = (path) => {
   const parentPath = path.parentPath;
   if (parentPath.isProgram()) {
     return null;
