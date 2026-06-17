@@ -86,13 +86,7 @@ const RNWebAdapter = ({ types: t }) => {
           }
           return;
         }
-        // TODO import("") 结果别名分析，找到其调用 then 回调位置
-        /**
-         * return 就是函数调用结果的消费，消费方式取决于调用方式，这又是别名分析，需要递归的处理
-         * 那么出口在哪里？？
-         * - 声明变量，赋值 return
-         * - 。。。
-         */
+        // import("") 被作为 function return
         if (babelTypes.isReturnStatement(parent)) {
           // 向上找到第一个带声明 Function node
           const functionPath = findFunctionPath(path.parentPath);
@@ -106,29 +100,35 @@ const RNWebAdapter = ({ types: t }) => {
           const fcIdentifier = findFunctionIdentifier(functionScopePath);
           const fcBinding = functionPath.scope.getBinding(fcIdentifier.name);
           fcBinding.referencePaths.forEach((referencePath) => {
-            console.log(
-              "referrence path",
-              referencePath.parentPath.node,
-              referencePath.parentPath.parentPath.node,
-            );
-            const fcParentPath = referencePath.parentPath;
-            const memberPath = fcParentPath.parentPath;
-            if (!fcParentPath.isCallExpression()) {
-              /**
-               // TODO 说明函数没有被直接调用，别名分析
-               * TODO 这里怎么找到正确的 scopePath
-           */
+            const fcCalledPath = referencePath.parentPath;
+            const fcCalledScopePath = fcCalledPath.parentPath;
+            if (!fcCalledPath.isCallExpression()) {
               return;
             }
-            if (memberPath.isMemberExpression()) {
-              if (memberPath.node.property.name === "then") {
-                replaceThenCallbackInner(memberPath.parentPath);
+            // call immediately
+            if (fcCalledScopePath.isMemberExpression()) {
+              if (fcCalledScopePath.node.property.name === "then") {
+                replaceThenCallbackInner(fcCalledScopePath.parentPath);
               }
               return;
             }
-            // TODO 说明函数调用结果没有被直接使用，别名分析
+            // assign-variable
+            if (fcCalledScopePath.isVariableDeclarator) {
+              const vairableBinding = fcCalledScopePath.scope.getBinding(
+                fcCalledScopePath.node.id.name,
+              );
+              vairableBinding.referencePaths.forEach((refPath) => {
+                if (!refPath.parentPath.isMemberExpression()) {
+                  return;
+                }
+                if (refPath.parentPath.node.property.name === "then") {
+                  replaceThenCallbackInner(refPath.parentPath.parentPath);
+                }
+                return;
+              });
+              return;
+            }
           });
-          // TODO 匿名函数
         }
         // TODO 如果是作为 Function.body 且 body 不是数组，那么也是 return
       },
